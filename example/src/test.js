@@ -1,5 +1,6 @@
-import { createApp } from "../../framework/src/index.js";
+import { createElement } from "../../framework/src/dom/createElement.js";
+import { append } from '../../framework/src/dom/append.js';
+import { createText } from '../../framework/src/dom/createText.js';
+import { createText } from '../../framework/src/dom/setAttribute.js';
 
-console.log('Dot.js is connected!');
-console.log('Hello from Dot.js!');
-console.log(createApp);
+setAttribute(container, 'id', 'app');
