@@ -1,10 +1,12 @@
-import { createElement } from "../../framework/src/dom/createElement.js";
-import { append } from '../../framework/src/dom/append.js';
-import { createText } from '../../framework/src/dom/createText.js';
-import { setAttribute } from '../../framework/src/dom/setAttribute.js';
-import { setStyle } from '../../framework/src/dom/setStyle.js';
-import { addEventListener } from '../../framework/src/dom/addEventListener.js';
-
+import {
+    createElement,
+    createText,
+    append,
+    setAttribute,
+    removeAttribute,
+    setStyle,
+    addEventListener
+} from '../../framework/src/dom.js';
 
 
 // Create the container

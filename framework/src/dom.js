@@ -3,18 +3,26 @@
 export function addEventListener(element, eventName, handler) {
     element.addEventListener(eventName, handler);
     return handler;
-}export function append (parent, child) {
+}
+
+export function append (parent, child) {
     parent.appendChild(child);
-}//goal is to wrap the borwsers native document.createElement() method
+}
+
+//goal is to wrap the borwsers native document.createElement() method
 
 export function createElement (tagName) { 
     return document.createElement(tagName);
 
 };export function createText(text) {
     return document.createTextNode(text);
-}export function removeAttribute (element, name) {
+}
+
+export function removeAttribute (element, name) {
 element.removeAttribute(name);
-}export function setAttribute (element, name, value) {
+}
+
+export function setAttribute (element, name, value) {
 element.setAttribute(name, value);
 }// native dom element does not have method, but style property, so it goes like this
 
