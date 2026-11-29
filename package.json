@@ -1,0 +1,8 @@
+{
+  "name": "frontend-framework-project",
+  "private": true,
+  "workspaces": [
+    "framework",
+    "example"
+  ]
+}
