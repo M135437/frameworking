@@ -9,6 +9,14 @@ export function append (parent, child) {
     parent.appendChild(child);
 }
 
+export function replaceContent(root, element) {
+    root.replaceChildren(element);
+}
+
+export function clear(root) {
+    root.replaceChildren();
+}
+
 //goal is to wrap the borwsers native document.createElement() method
 
 export function createElement (tagName) { 

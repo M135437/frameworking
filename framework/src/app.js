@@ -1,3 +1,4 @@
+import { clear, replaceContent } from './dom.js';
 import { createStore } from './state.js';
 
 export function createApp({ initialState, view }) {
@@ -8,14 +9,14 @@ export function createApp({ initialState, view }) {
         unmount();
 
         function render() {
-            root.replaceChildren(view(store.getState(), store.setState));
+            replaceContent(root, view(store.getState(), store.setState));
         }
 
         render();
         const unsubscribe = store.subscribe(render);
         dispose = () => {
             unsubscribe();
-            root.replaceChildren();
+            clear(root);
         };
     }
 
