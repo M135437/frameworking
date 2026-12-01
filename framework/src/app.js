@@ -1,3 +1,4 @@
+import { delegateEvents } from './events.js';
 import { createStore } from './state.js';
 
 export function createApp({ initialState, view }) {
@@ -12,9 +13,11 @@ export function createApp({ initialState, view }) {
         }
 
         render();
+        const removeEventListeners = delegateEvents(root);
         const unsubscribe = store.subscribe(render);
         dispose = () => {
             unsubscribe();
+            removeEventListeners();
             root.replaceChildren();
         };
     }
