@@ -1,3 +1,4 @@
+import { clear, replaceContent } from './dom.js';
 import { delegateEvents } from './events.js';
 import { createStore } from './state.js';
 
@@ -9,7 +10,7 @@ export function createApp({ initialState, view }) {
         unmount();
 
         function render() {
-            root.replaceChildren(view(store.getState(), store.setState));
+            replaceContent(root, view(store.getState(), store.setState));
         }
 
         render();
@@ -18,7 +19,7 @@ export function createApp({ initialState, view }) {
         dispose = () => {
             unsubscribe();
             removeEventListeners();
-            root.replaceChildren();
+            clear(root);
         };
     }
 
