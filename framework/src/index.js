@@ -1,3 +1,2 @@
-export function createApp() {
-    console.log("Dot.js framework initialized!");
-}
+export { createApp } from './app.js';
+export { createStore } from './state.js';
