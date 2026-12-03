@@ -1,8 +1,22 @@
 import { clear, replaceContent } from './dom.js';
 import { createStore } from './state.js';
+import { loadState, saveState } from './storage.js';
 
-export function createApp({ initialState, view }) {
-    const store = createStore(initialState);
+export function createApp({ initialState, view, storageKey }) {
+    const shouldPersist = storageKey !== undefined;
+    const startingState = shouldPersist ? loadState(storageKey, initialState) : initialState;
+    const store = createStore(startingState);
+
+    if (shouldPersist) {
+        store.subscribe((state) => {
+            try {
+                saveState(storageKey, state);
+            } catch (error) {
+                console.warn('Could not save application state.', error);
+            }
+        });
+    }
+
     let dispose;
 
     function mount(root) {
