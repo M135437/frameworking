@@ -1,4 +1,5 @@
 import { clear, replaceContent } from './dom.js';
+import { delegateEvents } from './events.js';
 import { createStore } from './state.js';
 import { loadState, saveState } from './storage.js';
 
@@ -27,9 +28,11 @@ export function createApp({ initialState, view, storageKey }) {
         }
 
         render();
+        const removeEventListeners = delegateEvents(root);
         const unsubscribe = store.subscribe(render);
         dispose = () => {
             unsubscribe();
+            removeEventListeners();
             clear(root);
         };
     }
